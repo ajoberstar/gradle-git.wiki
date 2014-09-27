@@ -13,7 +13,7 @@ buildscript {
   }
 }
 
-apply plugin: 'org.ajoberstar.release-opinion`
+apply plugin: 'org.ajoberstar.release-opinion'
 ```
 
 ## Defaults
