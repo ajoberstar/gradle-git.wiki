@@ -10,6 +10,11 @@ There are certainly other options than `gradle-git` for Gradle release plugins. 
 
 ## Approach of gradle-git Release Plugins
 
+Plugins:
+
+- [org.ajoberstar.release-base]
+- [org.ajoberstar.release-opinion]
+
 Packages in `org.ajoberstar.gradle.git.release`:
 
 - `base` - provides the general structure for how the release process works. Primarily oriented around version inference, tagging and pushing the changes. Additional tasks can be added as dependencies, as needed.
