@@ -1,6 +1,0 @@
-[Home]
-[Grgit Usage]
-[org.ajoberstar.github-pages]
-[Release Plugins]
-  [org.ajoberstar.release-base]
-  [org.ajoberstar.release-opinion]
