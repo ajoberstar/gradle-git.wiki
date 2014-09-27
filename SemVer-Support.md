@@ -40,3 +40,12 @@ When a version is inferred:
 1. Next the configured partial strategies will be applied in normal, pre-release, and build metadata order.
 1. If the strategy enforces version precedence the inferred version will be compared against the nearest "any" version. If the inferred version is less than the nearest any, an exception will be thrown.
 1. The inferred version will be returned.
+
+## Partial Strategies
+
+After gathering the initial state to use during inference, the `SemVerStrategy` class delegates to "partial" strategies intended to (but not required to) infer the normal, pre-release, and build metadata components of the version separately.
+
+Multiple strategies can be chained together, if desired, to either:
+
+- Apply all of the chained strategies in order.
+- Choose one strategy; the first one that modifies the inference state.
