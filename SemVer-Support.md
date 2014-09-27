@@ -36,7 +36,7 @@ When a version is inferred:
 
 1. Get the scope specified in the `release.scope` property of the project, if set.
 1. Get the stage specified in the `release.stage` property of the project, if set. If it's not set, default to the first stage in the configured `SortedSet`. The first will be the one with the lowest precedence according to SemVer.
-1. Determine the "nearest" version by looking at the commit logs of each tagged version to the current HEAD in the repository. The tag with the shortest commit log will be considered the nearest "any" version. The nearest "normal" is the tag corresponding to a "normal" version with the shortest commit log.
+1. Determine the nearest any and nearest normal versions.
 1. Next the configured partial strategies will be applied in normal, pre-release, and build metadata order.
 1. If the strategy enforces version precedence the inferred version will be compared against the nearest "any" version. If the inferred version is less than the nearest any, an exception will be thrown.
 1. The inferred version will be returned.
