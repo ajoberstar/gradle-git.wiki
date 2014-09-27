@@ -10,6 +10,17 @@ In order to support [Semantic Versioning](http://semver.org), the `semver` packa
   - The **nearest any** version is the absolute nearest of any tagged versions.
   - The **nearest normal** version is the nearest tagged version that only has a normal component.
 
+## Project Properties
+
+The following properties can be specified on the command line (or any other Gradle-supported method) as a way to control which version is inferred at build-time.
+
+- `release.scope`
+- `release.stage`
+
+```
+./gradlew release -Prelease.scope=minor -Prelease.stage=rc
+```
+
 ## Selection Behavior
 
 When strategies are being selected:
