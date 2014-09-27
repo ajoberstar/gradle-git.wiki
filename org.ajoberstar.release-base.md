@@ -55,4 +55,29 @@ tasks.release.dependsOn 'build', 'publishToMyRepo'
 
 ## Configuration
 
-See the API doc for the [extension](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/base/ReleasePluginExtension.html).
+For full details, see the API doc for the [extension](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/base/ReleasePluginExtension.html).
+
+```groovy
+
+import org.ajoberstar.gradle.git.release.semver.SemVerStrategy
+import org.ajoberstar.gradle.git.release.opinion.Strategies
+
+release {
+  // no strategies are added by the base plugin
+
+  // add your own custom strategy
+  versionStrategy(new CustomVersionStrategy())
+  
+  // add an opinionated sample
+  versionStrategy Strategies.FINAL
+
+  // set the default, can be one already added or something else
+  defaultVersionStrategy = Strategies.SNAPSHOT
+
+  // the approach to creating tags can also be modified
+  tagStrategy {
+    prefixNameWithV = false // defaults to true
+    generateMessage = { version -> "My new version $version.version" }
+  }
+}
+```
