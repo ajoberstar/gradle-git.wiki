@@ -45,4 +45,4 @@ tasks.release.dependsOn 'build', 'publishToMyRepo'
 
 ## 
 
-```groovy:ajoberstar/gradle-git/master/src/test/groovy/org/ajoberstar/gradle/git/release/opinion/StrategiesSpec.groovy```
+```groovy:github:ajoberstar/gradle-git/master/src/test/groovy/org/ajoberstar/gradle/git/release/opinion/StrategiesSpec.groovy```
