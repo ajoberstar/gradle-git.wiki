@@ -61,10 +61,14 @@ For full details, see the API doc for the [extension](http://ajoberstar.org/grad
 
 ```groovy
 
+import org.ajoberstar.gradle.grgit.Grgit
 import org.ajoberstar.gradle.git.release.semver.SemVerStrategy
 import org.ajoberstar.gradle.git.release.opinion.Strategies
 
 release {
+  // need to specify the repository to interact with
+  grgit = Grgit.open(project.file('.'))
+
   // no strategies are added by the base plugin
 
   // add your own custom strategy
