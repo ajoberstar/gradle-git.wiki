@@ -3,7 +3,17 @@ Building on top of the structure provided by the [base plugin](org.ajoberstar.re
 ## Apply the Plugin
 
 ```groovy
+buildscript {
+  repositories {
+    // jcenter()
+    mavenCentral()
+  }
+  dependencies {
+    classpath 'org.ajoberstar:gradle-git:<version>'
+  }
+}
 
+apply plugin: 'org.ajoberstar.release-opinion`
 ```
 
 ## Defaults
