@@ -27,6 +27,8 @@ There are two core pieces of behavior:
 
 The base plugin sets the project's version to a `DelayedVersion` which will execute inference when the `toString()` method is called on the version. This means that version will be inferred as early as it is needed by any of your project's build behavior.
 
+Before the version is inferred changes will be fetched from the remote repository.
+
 Versions are inferred using a `VersionStrategy`. Strategies include two pieces of behavior that base their results on the Gradle project and its Git repository:
 - A `selector` method that decides whether the strategy should be used.
 - An `infer` method that determines the version to use for the build.
