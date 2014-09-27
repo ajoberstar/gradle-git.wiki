@@ -13,7 +13,7 @@ buildscript {
   }
 }
 
-apply plugin: 'org.ajoberstar.release-base`
+apply plugin: 'org.ajoberstar.release-base'
 ```
 
 ## Core Functionality
