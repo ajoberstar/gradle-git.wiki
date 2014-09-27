@@ -43,6 +43,7 @@ release {
 tasks.release.dependsOn 'build', 'publishToMyRepo'
 ```
 
-## 
+## Sample
 
 ```groovy:github:ajoberstar/gradle-git/master/src/test/groovy/org/ajoberstar/gradle/git/release/opinion/StrategiesSpec.groovy```
+
