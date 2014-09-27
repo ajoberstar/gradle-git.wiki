@@ -49,3 +49,10 @@ Multiple strategies can be chained together, if desired, to either:
 
 - Apply all of the chained strategies in order.
 - Choose one strategy; the first one that modifies the inference state.
+
+## Samples
+
+The `opinion` package provides a bunch of sample strategies (partial and full) that can be used out of the box or as examples for custom approaches.
+
+* [API](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/opinion/Strategies.html)
+* [Source](https://github.com/ajoberstar/gradle-git/blob/master/src/main/groovy/org/ajoberstar/gradle/git/release/opinion/Strategies.groovy)
