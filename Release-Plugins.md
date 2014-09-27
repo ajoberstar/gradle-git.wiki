@@ -12,8 +12,8 @@ There are certainly other options than `gradle-git` for Gradle release plugins. 
 
 Plugins:
 
-- [org.ajoberstar.release-base]
-- [org.ajoberstar.release-opinion]
+- <org.ajoberstar.release-base>
+- <org.ajoberstar.release-opinion>
 
 Packages in `org.ajoberstar.gradle.git.release`:
 
