@@ -1,4 +1,4 @@
-## org.ajoberstar.grgit-release
+Added in 0.8.0, Removed in 0.11.0
 
 ### Other Options for Gradle Release Plugins
 
