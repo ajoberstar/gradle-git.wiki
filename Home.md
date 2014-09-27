@@ -1,5 +1,3 @@
-# gradle-git
-
 A set of plugins supporting interaction with Git within Gradle.
 
 The primary use cases are:
