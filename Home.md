@@ -7,3 +7,17 @@ The primary use cases are:
 - [Managing your release process](Release Plugins):
   - [org.ajoberstar.release-base](org.ajoberstar.release-base) provides a general structure for generating a project version from the state of your project and/or the Git repository it resides in.
   - [org.ajoberstar.release-opinion](org.ajoberstar.release-opinion) adds an opinionated set of defaults on top of the base plugin that comply with [Semantic Versioning](http://semver.org).
+
+## Depending on Gradle-Git
+
+```groovy
+buildscript {
+  repositories {
+    // jcenter()
+    mavenCentral()
+  }
+  dependencies {
+    classpath 'org.ajoberstar:gradle-git:<version>'
+  }
+}
+```
