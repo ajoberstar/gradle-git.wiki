@@ -21,6 +21,8 @@ The following properties can be specified on the command line (or any other Grad
 ./gradlew release -Prelease.scope=minor -Prelease.stage=rc
 ```
 
+Both properties are optional, in general, but may be required by specific strategies.
+
 ## Selection Behavior
 
 When strategies are being selected:
