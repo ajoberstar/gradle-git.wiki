@@ -25,9 +25,9 @@ Versions are inferred using a [VersionStrategy](http://ajoberstar.org/gradle-git
 
 Multiple strategies can be configured on the plugin's extension, and one will be chosen by executing the strategies' `selector` methods in order until one returns `true`. Additionally, a default strategy can be configured in case all of the strategies return `false` from their `selector` methods.
 
-The `semver` package provides a configurable strategy and supporting classes to infer versions that comply with [Semantic Versioning](http://semver.org).
+The [semver](SemVer Support) package provides a configurable strategy and supporting classes to infer versions that comply with [Semantic Versioning](http://semver.org).
 
-The `opinion` package provides some example strategies, but they can also be completely custom allowing any behavior needed for a project's use case.
+The [opinion](org.ajoberstar.release-opinion) package provides some example strategies, but they can also be completely custom allowing any behavior needed for a project's use case.
 
 ## Release Execution
 
