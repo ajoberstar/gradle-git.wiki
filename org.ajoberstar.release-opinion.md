@@ -12,7 +12,7 @@ apply plugin: 'org.ajoberstar.release-opinion'
   - `Strategies.DEVELOPMENT` (default)
   - `Strategies.PRE_RELEASE`
   - `Strategies.FINAL`
-- Tag Strategy
+- [Tag Strategy](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/base/TagStrategy.html)
   - Leaves `prefixNameWithV` set to `true`.
   - Changes `generateMessage` to create a listing of all commits using the oneline message from each.
 
