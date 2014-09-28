@@ -21,3 +21,7 @@ buildscript {
   }
 }
 ```
+
+## Release Notes
+
+See [Release Notes](Release Notes)
