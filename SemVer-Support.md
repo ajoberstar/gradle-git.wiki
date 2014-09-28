@@ -27,10 +27,10 @@ Both properties are optional, in general, but may be required by specific strate
 
 When strategies are being selected:
 
-1. Return false, if the project's `release.stage` property isn't set to one listed in the strategy's `stages` property.
-1. Return false, if the repo has uncommitted changes and the strategy has `allowDirtyRepo` to be set to `false`.
-1. Return false, if the current branch is behind its tracked counterpart and the strategy has `allowBranchBehind` set to `false`.
-1. Return true.
+1. Return `false`, if the project's `release.stage` property isn't set to one listed in the strategy's `stages` property.
+1. Return `false`, if the repo has uncommitted changes and the strategy has `allowDirtyRepo` to be set to `false`.
+1. Return `false`, if the current branch is behind its tracked counterpart and the strategy has `allowBranchBehind` set to `false`.
+1. Return `true`.
 
 ## Inference Behavior
 
