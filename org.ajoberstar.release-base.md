@@ -3,16 +3,6 @@ The base plugin provides all of the functionality for the release process to be 
 ## Applying the Plugin
 
 ```groovy
-buildscript {
-  repositories {
-    // jcenter()
-    mavenCentral()
-  }
-  dependencies {
-    classpath 'org.ajoberstar:gradle-git:<version>'
-  }
-}
-
 apply plugin: 'org.ajoberstar.release-base'
 ```
 
