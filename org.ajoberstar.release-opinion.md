@@ -1,27 +1,17 @@
-Building on top of the structure provided by the [base plugin](org.ajoberstar.release-base), the opinion plugin provides an opinionated set of defaults allowing you to use the plugin (almost) out of the box.
+Building on top of the structure provided by the [base plugin](org.ajoberstar.release-base) and the implementations in the [semver package](SemVer Support), the opinion plugin provides an opinionated set of defaults allowing you to use the plugin (almost) out of the box.
 
 ## Apply the Plugin
 
 ```groovy
-buildscript {
-  repositories {
-    // jcenter()
-    mavenCentral()
-  }
-  dependencies {
-    classpath 'org.ajoberstar:gradle-git:<version>'
-  }
-}
-
 apply plugin: 'org.ajoberstar.release-opinion'
 ```
 
 ## Defaults
 
-- Strategies
-  - [Strategies.DEVELOPMENT]() (default)
-  - [Strategies.PRE_RELEASE]()
-  - [Strategies.FINAL]()
+- [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/opinion/Strategies.html)
+  - `Strategies.DEVELOPMENT` (default)
+  - `Strategies.PRE_RELEASE`
+  - `Strategies.FINAL`
 - Tag Strategy
   - Leaves `prefixNameWithV` set to `true`.
   - Changes `generateMessage` to create a listing of all commits using the oneline message from each.
