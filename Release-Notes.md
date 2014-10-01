@@ -1,6 +1,6 @@
 ## v0.11.0 (not final yet)
 
-* **Breaking Change:** `org.ajoberstar.grgit-release` replaced by `org.ajoberstar.release-base` and `org.ajoberstar.release-opinion`.
+* **Breaking Change:** `org.ajoberstar.grgit-release` replaced by `org.ajoberstar.release-base` and `org.ajoberstar.release-opinion`. The goal was to provide far more flexibility for script authors to match up with their release processes.
 
 See the updated docs starting from [here](https://github.com/ajoberstar/gradle-git/wiki/Release%20Plugins).
 
