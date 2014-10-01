@@ -2,6 +2,8 @@
 
 * **Breaking Change:** `org.ajoberstar.grgit-release` replaced by `org.ajoberstar.release-base` and `org.ajoberstar.release-opinion`.
 
+See the updated docs starting from [here](https://github.com/ajoberstar/gradle-git/wiki/Release%20Plugins).
+
 ### v0.10.1
 
 * Fix #70 by ensuring the the version is inferred during the `prepare` task.
