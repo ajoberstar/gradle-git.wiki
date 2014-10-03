@@ -1,3 +1,9 @@
+## v0.11.1
+
+* Added a `prepare` task to the `BaseReleasePlugin`, which will verify that the current branch is not behind its tracked counterpart.
+* No longer running a `fetch` everytime the version is inferred (just during the `prepare` task).
+* **Possible breaking change:** Removed the `allowBranchBehind` flag on `SemVerStrategy` since the fetch doesn't happen until after version inference.
+
 ## v0.11.0
 
 * **Breaking Change:** `org.ajoberstar.grgit-release` replaced by `org.ajoberstar.release-base` and `org.ajoberstar.release-opinion`. The goal was to provide far more flexibility for script authors to match up with their release processes.
