@@ -1,3 +1,8 @@
+## v0.11.2
+
+* Fixed #77 by ensuring that the `org.ajoberstar.release-opinion` plugin correctly handles the first
+release, where no previous tag exists.
+
 ## v0.11.1
 
 * Added a `prepare` task to the `BaseReleasePlugin`, which will verify that the current branch is not behind its tracked counterpart.
