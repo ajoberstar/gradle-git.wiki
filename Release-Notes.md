@@ -1,3 +1,7 @@
+## v0.12.0
+
+* Added support for Gitflow branches in [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/opinion/Strategies.Normal.html). Thanks to [Rob Spieldenner](https://github.com/rspieldenner).
+
 ## v0.11.2
 
 * Fixed #77 by ensuring that the `org.ajoberstar.release-opinion` plugin correctly handles the first
