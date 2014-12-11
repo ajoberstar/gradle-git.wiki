@@ -1,3 +1,8 @@
+## v0.13.0 (not released yet)
+
+* New [RebuildVersionStrategy](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/semver/RebuildVersionStrategy.html) added to fix #84. Can be used to reuse the latest version tagged at `HEAD`, as long as the repo is clean and no `release.` properties are set on the Gradle project.
+* The rebuild strategy is added to the `org.ajobestar.release-opinion` plugin.
+
 ## v0.12.0
 
 * Added support for Gitflow branches in [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/opinion/Strategies.Normal.html). Thanks to [Rob Spieldenner](https://github.com/rspieldenner).
