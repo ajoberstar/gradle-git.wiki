@@ -1,3 +1,5 @@
+**NOTE:** See the new [doc](release plugins 1.x)
+
 `gradle-git` provides both base and an opinionated plugin to manage a project's release.
 
 ## Other Options
