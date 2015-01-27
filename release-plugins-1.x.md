@@ -29,44 +29,6 @@ There are certainly other options than `gradle-git` for Gradle release plugins. 
   * Tags the version, if the inference strategy calls for it.
   * Pushes the current branch and all tags to the origin.
 
-## Configuration
-
-For full details, see the API doc for the [extension](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/base/ReleasePluginExtension.html).
-
-```groovy
-import org.ajoberstar.grgit.Grgit
-import org.ajoberstar.gradle.git.release.opinion.Strategies
-
-release {
-  // need to specify the repository to interact with
-  grgit = Grgit.open(project.file('.'))
-
-  /*
-   * Base plugin adds no strategies.
-   * Opinion plugin adds:
-   *   RebuildVersionStrategy.INSTANCE
-   *   Strategies.DEVELOPMENT (default)
-   *   Strategies.PRE_RELEASE
-   *   Strategies.FINAL
-   */
-
-  // add your own custom strategy
-  versionStrategy(new CustomVersionStrategy())
-  
-  // add an opinionated sample
-  versionStrategy Strategies.FINAL
-
-  // set the default, can be one already added or something else
-  defaultVersionStrategy = Strategies.SNAPSHOT
-
-  // the approach to creating tags can also be modified
-  tagStrategy {
-    prefixNameWithV = false // defaults to true
-    generateMessage = { version -> "My new version $version.version" }
-  }
-}
-```
-
 ## Release Process
 
 Generally you will want to execute other tasks, such as `build`, `uploadArchives`, and/or `publish*` tasks. Use standard Gradle dependencies and task ordering to handle this.
@@ -103,4 +65,42 @@ Execute the release task and (optionally, as noted above) specify the `release.s
 
 ```groovy
 ./gradlew release -Prelease.scope=final -Prelease.scope=major
+```
+
+## Configuration
+
+For full details, see the API doc for the [extension](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/base/ReleasePluginExtension.html).
+
+```groovy
+import org.ajoberstar.grgit.Grgit
+import org.ajoberstar.gradle.git.release.opinion.Strategies
+
+release {
+  // need to specify the repository to interact with
+  grgit = Grgit.open(project.file('.'))
+
+  /*
+   * Base plugin adds no strategies.
+   * Opinion plugin adds:
+   *   RebuildVersionStrategy.INSTANCE
+   *   Strategies.DEVELOPMENT (default)
+   *   Strategies.PRE_RELEASE
+   *   Strategies.FINAL
+   */
+
+  // add your own custom strategy
+  versionStrategy(new CustomVersionStrategy())
+  
+  // add an opinionated sample
+  versionStrategy Strategies.FINAL
+
+  // set the default, can be one already added or something else
+  defaultVersionStrategy = Strategies.SNAPSHOT
+
+  // the approach to creating tags can also be modified
+  tagStrategy {
+    prefixNameWithV = false // defaults to true
+    generateMessage = { version -> "My new version $version.version" }
+  }
+}
 ```
