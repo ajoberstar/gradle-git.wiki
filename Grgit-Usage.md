@@ -18,7 +18,7 @@ task tagRelease << {
 ```
 
 For details on the available methods/properties see the API docs of
-[Grgit](http://ajoberstar.org/grgit/docs/groovydoc/org/ajoberstar/grgit/Grgit.html).
+[Grgit](http://ajoberstar.org/grgit/docs/groovydoc/index.html?org/ajoberstar/grgit/Grgit).
 Examples of how to use each operation are provided there.
 
 ### Authentication
