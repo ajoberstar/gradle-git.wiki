@@ -1,3 +1,5 @@
+**NOTE:** See the new [doc](release plugins 1.x)
+
 Building on top of the structure provided by the [base plugin](org.ajoberstar.release-base) and the implementations in the [semver package](SemVer Support), the opinion plugin provides an opinionated set of defaults allowing you to use the plugin (almost) out of the box.
 
 ## Apply the Plugin
