@@ -79,7 +79,7 @@ The remainder of the version is determined by:
 
 1. If `release.stage` is `final`, use only the normal component of the version. (e.g. `2.1.0`)
 1. If `release.stage` is `rc` or `milestone`, use that value and an incremented count in the pre-release component. (e.g. `2.1.0-rc.3`)
-1. If `release.stage` is `dev` or not set, use `dev`, the count of commits since the last tagged version, and, if relevant, an indication that the repository has uncommitted changes in the pre-release component. Additionally, the abbreviated commit hash is used as the build metadata component. (e.g. `2.1.0-dev.6+abc123` or `2.1.0-dev.6.uncommitted+abc123` (if repo is dirty))
+1. If `release.stage` is `dev` or not set, use `dev`, the count of commits since the last tagged version, and, if relevant, an indication that the repository has uncommitted changes in the pre-release component. Additionally, the abbreviated commit hash is used as the build metadata component. (e.g. `2.1.0-dev.6+abc123` or `2.1.0-dev.6.uncommitted+abc123`)
 
 ## Releasing A Version
 
