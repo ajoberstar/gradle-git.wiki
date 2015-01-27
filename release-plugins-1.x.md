@@ -6,11 +6,11 @@ There are two plugins included:
 * `org.ajoberstar.release-opinion` Adds an opinionated set of strategies to infer your project's version.
 
 ```groovy
-// either
-apply plugin: 'org.ajoberstar.release-base'
-
-// or
+// if you want to use the pre-packaged config
 apply plugin: 'org.ajoberstar.release-opinion'
+
+// if you want to configure it all yourself
+apply plugin: 'org.ajoberstar.release-base'
 ```
 
 ## Other Options
