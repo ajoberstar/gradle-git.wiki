@@ -69,7 +69,7 @@ tasks.release.dependsOn 'build', 'publishToMyRepo'
 
 ## Version Inference
 
-This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [SemVer Support].
+This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [SemVer Support](SemVer Support).
 
 The opinion plugin focuses on providing a [Semantic Version](http://semver.org) based on the current state of your repository and a couple properties (`release.scope` and `release.stage`).
 
