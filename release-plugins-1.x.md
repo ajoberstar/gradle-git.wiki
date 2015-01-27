@@ -61,3 +61,14 @@ tasks.release.dependsOn 'build', 'publishToMyRepo'
 
 ## Version Inference
 
+This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [Customizing Release Plugins].
+
+### Concepts
+
+- A semantic version includes 1-3 components: `<normal>[-<pre-release>][+<build metadata>]`
+- A **normal** version is the primary component consisting of: `<major>.<minor>.<patch>`
+- The change **scope** can be either `MAJOR`, `MINOR`, or `PATCH`. The scope determines which piece of the normal version will be incremented.
+- The **stage** of the change corresponds to the development stage (such as `dev`, `milestone`, `rc`, `final`). Available stages are configured on the strategies set on the plugin extension.
+- The **nearest** version is determined from the size of the commit logs between tags that can be parsed as version numbers and the current `HEAD`.
+  - The **nearest any** version is the absolute nearest of any tagged versions.
+  - The **nearest normal** version is the nearest tagged version that only has a normal component.
