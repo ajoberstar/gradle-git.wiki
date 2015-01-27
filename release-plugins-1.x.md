@@ -1,5 +1,3 @@
-# Release Plugins
-
 One of the primary features of `gradle-git` is the pair of release plugins that allow you to infer your project's version and manage the tasks executed for your release process.
 
 There are two plugins included:
