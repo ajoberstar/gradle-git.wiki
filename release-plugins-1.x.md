@@ -37,6 +37,12 @@ Generally you will want to execute other tasks, such as `build`, `uploadArchives
 tasks.release.dependsOn 'build', 'publishToMyRepo'
 ```
 
+Execute the release task and (optionally, as noted below) specify the `release.scope` and/or `release.stage` properties.
+
+```groovy
+./gradlew release -Prelease.scope=final -Prelease.scope=major
+```
+
 ## Version Inference
 
 This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [SemVer Support](SemVer Support). Additional pre-built strategies are available in [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/opinion/Strategies.html) ([source](https://github.com/ajoberstar/gradle-git/blob/master/src/main/groovy/org/ajoberstar/gradle/git/release/opinion/Strategies.groovy)).
@@ -58,14 +64,6 @@ The remainder of the version is determined by:
 1. If `release.stage` is `final`, use only the normal component of the version. (e.g. `2.1.0`)
 1. If `release.stage` is `rc` or `milestone`, use that value and an incremented count in the pre-release component. (e.g. `2.1.0-rc.3`)
 1. If `release.stage` is `dev` or not set, use `dev`, the count of commits since the last tagged version, and, if relevant, an indication that the repository has uncommitted changes in the pre-release component. Additionally, the abbreviated commit hash is used as the build metadata component. (e.g. `2.1.0-dev.6+abc123` or `2.1.0-dev.6.uncommitted+abc123`)
-
-## Releasing a Version
-
-Execute the release task and (optionally, as noted above) specify the `release.scope` and/or `release.stage` properties.
-
-```groovy
-./gradlew release -Prelease.scope=final -Prelease.scope=major
-```
 
 ## Configuration
 
