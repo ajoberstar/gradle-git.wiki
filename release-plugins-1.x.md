@@ -15,7 +15,7 @@ There are two plugins included:
 
 ## Configuration
 
-For full details, see the API doc for the [extension](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/base/ReleasePluginExtension.html).
+For full details, see the API doc for the [extension](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/base/ReleasePluginExtension.html).
 
 ```groovy
 import org.ajoberstar.grgit.Grgit
