@@ -63,12 +63,16 @@ tasks.release.dependsOn 'build', 'publishToMyRepo'
 
 This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [Customizing Release Plugins].
 
-### Concepts
+The opinion plugin focuses on providing a [Semantic Version](http://semver.org) based on the current state of your repository and a couple properties (`release.scope` and `release.stage`).
 
-- A semantic version includes 1-3 components: `<normal>[-<pre-release>][+<build metadata>]`
-- A **normal** version is the primary component consisting of: `<major>.<minor>.<patch>`
-- The change **scope** can be either `MAJOR`, `MINOR`, or `PATCH`. The scope determines which piece of the normal version will be incremented.
-- The **stage** of the change corresponds to the development stage (such as `dev`, `milestone`, `rc`, `final`). Available stages are configured on the strategies set on the plugin extension.
-- The **nearest** version is determined from the size of the commit logs between tags that can be parsed as version numbers and the current `HEAD`.
-  - The **nearest any** version is the absolute nearest of any tagged versions.
-  - The **nearest normal** version is the nearest tagged version that only has a normal component.
+A semantic version consists of `<normal>[-<pre release>][+<build metadata>]`. The **normal** component consists of `<major>.<minor>.<patch>`.
+
+* If neither `release.scope` nor `release.stage` is specified and the current `HEAD` in Git is tagged as a version, that version will be used.
+* The normal component of the version is determined by:
+  1. If `release.scope` is specified, use it to increment the corresponding part of the normal version. Values must be one of `major`, `minor`, or `patch`.
+  1. If the "nearest" tag in the Git history is a pre-release version, use the normal piece. (e.g. for `2.1.0-rc.1`, use `2.1.0`)
+  1. Act as if `release.scope` is set to `patch`.
+* The remainder of the version is determined by:
+  1. If `release.stage` is `final`, use only the normal component of the version. (e.g. `2.1.0`)
+  1. If `release.stage` is `rc` or `milestone`, use that value and an incremented count in the pre-release component. (e.g. `2.1.0-rc.3`)
+  1. If `release.stage` is `dev` or not set, use `dev`, the count of commits since the last tagged version, and, if relevant, an indication that the repository has uncommitted changes in the pre-release component. Additionally, the abbreviated commit hash is used as the build metadata component. (e.g. `2.1.0-dev.6+abc123` or `2.1.0-dev.6.uncommitted+abc123` (if repo is dirty))
