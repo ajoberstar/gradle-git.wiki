@@ -2,7 +2,5 @@
 - [Release Notes](Release Notes)
 - [Grgit Usage](Grgit Usage)
 - [Github Pages Plugin](org.ajoberstar.github-pages)
-- [Release Plugins](Release Plugins)
-  - [Base Plugin](org.ajoberstar.release-base)
-  - [Opinion Plugin](org.ajoberstar.release-opinion)
+- [Release Plugins](Release Plugins 1.x)
   - [SemVer Support](SemVer Support)
