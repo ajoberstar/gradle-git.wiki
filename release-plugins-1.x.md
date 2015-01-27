@@ -19,7 +19,6 @@ For full details, see the API doc for the [extension](http://ajoberstar.org/grad
 
 ```groovy
 import org.ajoberstar.grgit.Grgit
-import org.ajoberstar.gradle.git.release.semver.SemVerStrategy
 import org.ajoberstar.gradle.git.release.opinion.Strategies
 
 release {
