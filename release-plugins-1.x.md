@@ -28,6 +28,7 @@ release {
   /*
    * Base plugin adds no strategies.
    * Opinion plugin adds:
+   *   RebuildVersionStrategy.INSTANCE
    *   Strategies.DEVELOPMENT (default)
    *   Strategies.PRE_RELEASE
    *   Strategies.FINAL
