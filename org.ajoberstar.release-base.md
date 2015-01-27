@@ -1,3 +1,5 @@
+**NOTE:** See the new [doc](release plugins 1.x)
+
 The base plugin provides all of the functionality for the release process to be performed, but leaves the behavior for the script author to configure.
 
 ## Applying the Plugin
