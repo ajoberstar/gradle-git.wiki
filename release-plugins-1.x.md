@@ -53,7 +53,7 @@ release {
 
 ## Release Process
 
-Generally you will want to execute other tasks, such as `build`, `uploadArchives, and/or `publish*` tasks. Use standard Gradle dependencies and task ordering to handle this.
+Generally you will want to execute other tasks, such as `build`, `uploadArchives`, and/or `publish*` tasks. Use standard Gradle dependencies and task ordering to handle this.
 
 ```groovy
 tasks.release.dependsOn 'build', 'publishToMyRepo'
@@ -69,11 +69,11 @@ A semantic version consists of `<normal>[-<pre release>][+<build metadata>]`. Th
 
 If neither `release.scope` nor `release.stage` is specified and the current `HEAD` in Git is tagged as a version, that version will be used.
 
-The normal component of the version is determined by:
+Otherwise, the normal component of the version is determined by using one of the following:
 
 1. If `release.scope` is specified, use it to increment the corresponding part of the normal version. Values must be one of `major`, `minor`, or `patch`.
 1. If the "nearest" tag in the Git history is a pre-release version, use the normal piece. (e.g. for `2.1.0-rc.1`, use `2.1.0`)
-1. Act as if `release.scope` is set to `patch`.
+1. Otherwise, act as if `release.scope` is set to `patch`.
 
 The remainder of the version is determined by:
 
@@ -81,7 +81,7 @@ The remainder of the version is determined by:
 1. If `release.stage` is `rc` or `milestone`, use that value and an incremented count in the pre-release component. (e.g. `2.1.0-rc.3`)
 1. If `release.stage` is `dev` or not set, use `dev`, the count of commits since the last tagged version, and, if relevant, an indication that the repository has uncommitted changes in the pre-release component. Additionally, the abbreviated commit hash is used as the build metadata component. (e.g. `2.1.0-dev.6+abc123` or `2.1.0-dev.6.uncommitted+abc123`)
 
-## Releasing A Version
+## Releasing a Version
 
 Execute the release task and (optionally, as noted above) specify the `release.scope` and/or `release.stage` properties.
 
