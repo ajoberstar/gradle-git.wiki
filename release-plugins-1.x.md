@@ -2,8 +2,16 @@ One of the primary features of `gradle-git` is the pair of release plugins that 
 
 There are two plugins included:
 
-* [org.ajoberstar.release-base](release-base) Provides the basic functionality, but you configure how versions are inferred.
-* [org.ajoberstar.release-opinion](release-opinion) Adds an opinionated set of strategies to infer your project's version.
+* `org.ajoberstar.release-base` Provides the basic functionality, but you configure how versions are inferred.
+* `org.ajoberstar.release-opinion` Adds an opinionated set of strategies to infer your project's version.
+
+```groovy
+// either
+apply plugin: 'org.ajoberstar.release-base'
+
+// or
+apply plugin: 'org.ajoberstar.release-opinion'
+```
 
 ## Other Options
 
