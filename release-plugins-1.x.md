@@ -40,7 +40,7 @@ tasks.release.dependsOn 'build', 'publishToMyRepo'
 Execute the release task and (optionally, as noted below) specify the `release.scope` and/or `release.stage` properties.
 
 ```groovy
-./gradlew release -Prelease.scope=final -Prelease.scope=major
+./gradlew release -Prelease.scope=major -Prelease.stage=final
 ```
 
 ## Version Inference
