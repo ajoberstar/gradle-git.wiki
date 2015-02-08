@@ -1,3 +1,10 @@
+## v1.0.0 (rc)
+
+* Better multi-project support for [release plugins](release plugins 1.x):
+  * The release plugins now apply the inferred version to all projects in the build.
+  * Project name is included in logging during version inference.
+* Using [Grgit](https://github.com/ajoberstar/grgit) 1.0.0.
+
 ## v0.13.0
 
 * New [RebuildVersionStrategy](http://ajoberstar.org/gradle-git/docs/groovydoc/org/ajoberstar/gradle/git/release/semver/RebuildVersionStrategy.html) added to fix #84. Can be used to reuse the latest version tagged at `HEAD`, as long as the repo is clean and no `release.` properties are set on the Gradle project.
