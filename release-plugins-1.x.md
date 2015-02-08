@@ -13,6 +13,8 @@ apply plugin: 'org.ajoberstar.release-opinion'
 apply plugin: 'org.ajoberstar.release-base'
 ```
 
+**NOTE:** Either plugin should only be applied to **one project** as it will apply the inferred version to **all projects** in the build.
+
 ## Other Options
 
 There are certainly other options than `gradle-git` for Gradle release plugins. Here are the ones that I am aware of:
