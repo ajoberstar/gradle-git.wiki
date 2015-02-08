@@ -2,7 +2,7 @@
 
 * Better multi-project support for [release plugins](release plugins 1.x):
   * The release plugins now apply the inferred version to all projects in the build.
-  * Project name is included in logging during version inference.
+  * Project name is included in logging during version inference. (Thanks to [Aaron Zirbes](https://github.com/aaronzirbes))
 * Using [Grgit](https://github.com/ajoberstar/grgit) 1.0.0.
 
 ## v0.13.0
