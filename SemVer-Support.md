@@ -6,7 +6,7 @@ In order to support [Semantic Versioning](http://semver.org), the `semver` packa
 - A **normal** version is the primary component consisting of: `<major>.<minor>.<patch>`
 - The change **scope** can be either `MAJOR`, `MINOR`, or `PATCH`. The scope determines which piece of the normal version will be incremented.
 - The **stage** of the change corresponds to the development stage (such as `dev`, `milestone`, `rc`, `final`). Available stages are configured on the strategies set on the plugin extension.
-- The **nearest** version is determined from the size of the commit logs between tags that can be parsed as version numbers and the current `HEAD`.
+- The **nearest** version is picked from the list of tags that can be parsed as a version. The tag with the fewest number of commits between it and the current `HEAD` (as determined by a `git log`) is the nearest.
   - The **nearest any** version is the absolute nearest of any tagged versions.
   - The **nearest normal** version is the nearest tagged version that only has a normal component.
 
