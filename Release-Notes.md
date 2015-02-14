@@ -1,4 +1,4 @@
-## v1.0.0 (rc)
+## v1.0.0
 
 * Better multi-project support for [release plugins](release plugins 1.x):
   * The release plugins now apply the inferred version to all projects in the build.
