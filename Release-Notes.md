@@ -1,3 +1,8 @@
+## v1.1.0 (milestone)
+
+* Bug fix: Update `org.ajoberstar.release-opinion` to use `grgit.resolve.toCommit(String)` instead of the removed `grgit.resolveCommit(String)`.
+* Make deletion of gh-pages content optional. (Thanks to [Stu Arnett](https://github.com/twincitiesguy))
+
 ## v1.0.0
 
 * Better multi-project support for [release plugins](release plugins 1.x):
