@@ -2,6 +2,7 @@
 
 * Bug fix: Update `org.ajoberstar.release-opinion` to use `grgit.resolve.toCommit(String)` instead of the removed `grgit.resolveCommit(String)`.
 * Make deletion of gh-pages content optional. (Thanks to [Stu Arnett](https://github.com/twincitiesguy))
+* Added a new pre-release strategy for alpha, beta, and rc as an alternative to the default milestone, rc. (Thanks to [Henrey Addo](https://github.com/eyedol))
 
 ## v1.0.0
 
