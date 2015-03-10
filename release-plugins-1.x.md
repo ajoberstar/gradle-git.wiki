@@ -22,6 +22,7 @@ There are certainly other options than `gradle-git` for Gradle release plugins. 
 - [townsfolk/gradle-release](https://github.com/townsfolk/gradle-release) - designed to work like the Maven Release plugin. If that's what you are looking for, this is your best option.
 - [ari/gradle-release-plugin](https://github.com/ari/gradle-release-plugin) - Seems purely oriented around versioning the release and tagging it. Versions are generated dynamically based on current branch or tag.
 - [stianh/gradle-release-plugin](https://github.com/stianh/gradle-release-plugin) - Similar approach (and created before) the `ari` plugin. However, as of 4/13/14 it hasn't had any commits in 9 months.
+- [netzwerg/gradle-release-plugin](https://github.com/netzwerg/gradle-release-plugin) - Minimal plugin which operates on semantic version kept in `version.txt` file. Updates version, tags repo, pushes current branch ("no surprise" defaults, fully configurable). Runs non-interactively, thus well suited for CI.
 
 ## Features
 
