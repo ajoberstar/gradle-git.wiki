@@ -4,7 +4,7 @@ apply plugin: 'org.ajoberstar.github-pages'
 githubPages {
   repoUri = '...'
   pages {
-    from javadoc.outputs.files
+    from javadoc
   }
 }
 ```
