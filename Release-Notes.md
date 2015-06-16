@@ -1,3 +1,11 @@
+## v1.2.0
+
+* Separated `publishGhPages` task into:
+  * `prepareGhPages`: clones remote and copies in new files
+  * `publishGhPages`: pushes the changes
+* Added experimental `org.ajoberstar.grgit` plugin the adds a `grgit` object to the project opened based on the project directory.
+* Uses grgit 1.3.0.
+
 ## v1.1.0
 
 * Bug fix: Update `org.ajoberstar.release-opinion` to use `grgit.resolve.toCommit(String)` instead of the removed `grgit.resolveCommit(String)`.
