@@ -24,4 +24,4 @@ buildscript {
 
 ## Release Notes
 
-See [Release Notes](Release Notes)
+See [Release Notes](https://github.com/ajoberstar/gradle-git/releases)
