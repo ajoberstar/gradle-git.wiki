@@ -1,5 +1,5 @@
 - [Home](Home)
-- [Release Notes](Release Notes)
+- [Release Notes](https://github.com/ajoberstar/gradle-git/releases)
 - [Grgit Usage](Grgit Usage)
 - [Github Pages Plugin](org.ajoberstar.github-pages)
 - [Release Plugins](Release Plugins 1.x)
