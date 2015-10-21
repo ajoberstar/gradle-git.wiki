@@ -5,6 +5,7 @@ There are two plugins included:
 * `org.ajoberstar.release-base` Provides the basic functionality, but you configure how versions are inferred.
 * `org.ajoberstar.release-opinion` Adds an opinionated set of strategies to infer your project's version.
 
+If using ["Classic" Plugin Dependency](https://github.com/ajoberstar/gradle-git/wiki#classic-plugin-dependency):
 ```groovy
 // if you want to use the pre-packaged config
 apply plugin: 'org.ajoberstar.release-opinion'
@@ -12,6 +13,8 @@ apply plugin: 'org.ajoberstar.release-opinion'
 // if you want to configure it all yourself
 apply plugin: 'org.ajoberstar.release-base'
 ```
+
+No additional dependency information is required if using [Plugin Portal Dependency](https://github.com/ajoberstar/gradle-git/wiki#plugin-portal-dependency).
 
 **NOTE:** Either plugin should only be applied to **one project** as it will apply the inferred version to **all projects** in the build.
 
