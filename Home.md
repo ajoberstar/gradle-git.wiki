@@ -10,6 +10,8 @@ The primary use cases are:
 
 ## Depending on Gradle-Git
 
+### "Classic" Plugin Dependency:
+
 ```groovy
 buildscript {
   repositories {
@@ -19,6 +21,23 @@ buildscript {
   dependencies {
     classpath 'org.ajoberstar:gradle-git:<version>'
   }
+}
+```
+
+### Plugin Portal Dependency:
+
+Pick and choose based on the plugins you want to use.
+
+```groovy
+plugins {
+  id 'org.ajoberstar.grgit' version '<version>'
+
+  id 'org.ajoberstar.github-pages' version '<version>'
+
+  // only one of the following
+  id 'org.ajoberstar.release-opinion' version '<version>'
+  id 'org.ajoberstar.release-base' version '<version>'
+
 }
 ```
 
