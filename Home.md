@@ -24,7 +24,7 @@ buildscript {
 }
 ```
 
-### Plugin Portal Dependency:
+### Plugin Portal Dependency (Gradle 2.1 or later):
 
 Pick and choose based on the plugins you want to use.
 
