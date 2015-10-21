@@ -1,7 +1,9 @@
-If using "Classic" Plugin Dependency:
+If using ["Classic" Plugin Dependency](https://github.com/ajoberstar/gradle-git/wiki#classic-plugin-dependency):
 ```groovy
 apply plugin: 'org.ajoberstar.github-pages'
 ```
+
+No additional dependency information is required if using [Plugin Portal Dependency](https://github.com/ajoberstar/gradle-git/wiki#plugin-portal-dependency).
 
 Configuration:
 ```groovy
