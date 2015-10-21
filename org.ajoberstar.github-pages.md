@@ -1,6 +1,10 @@
+If using "Classic" Plugin Dependency:
 ```groovy
 apply plugin: 'org.ajoberstar.github-pages'
+```
 
+Configuration:
+```groovy
 githubPages {
   repoUri = '...'
   pages {
