@@ -44,8 +44,7 @@ plugins {
 ## Examples 
 
 ### Katharsis Vertx 
-
-https://github.com/katharsis-project/katharsis-vertx[Katharsis Vertx] uses gradle-git plugin to manage releases and publish versions to Bintray Maven repository (via bintray gradle plugin)
+[Katharsis Vertx](https://github.com/katharsis-project/katharsis-vertx) uses gradle-git plugin to manage releases and publish versions to Bintray Maven repository (via bintray gradle plugin)
 
 You can find example of a working configuration.
 
