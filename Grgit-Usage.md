@@ -1,6 +1,6 @@
 For typical use cases of interacting with a Git repo, you should apply the `org.ajoberstar.grgit` plugin. This plugin makes a `grgit` property available to all projects (so you should only apply it once). It will be configured to search for a repo as if you had a console open to the `rootDir` of the build's root project, and we're using the Git CLI.
 
-**Plugins Block Dependency**
+**[Plugins Block Dependency](https://github.com/ajoberstar/gradle-git/wiki#plugin-block-dependency)**
 
 ```groovy
 plugins {
@@ -8,7 +8,7 @@ plugins {
 }
 ```
 
-**Classic Dependency**
+**[Classic Plugin Dependency](https://github.com/ajoberstar/gradle-git/wiki#classic-plugin-dependency)**
 
 ```groovy
 apply plugin: 'org.ajoberstar.grgit'
