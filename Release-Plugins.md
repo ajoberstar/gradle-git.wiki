@@ -53,11 +53,48 @@ Execute the release task and (optionally, as noted below) specify the `release.s
 
 ## Version Inference
 
+### Why not hardcode the version?
+
+Have you ever seen a commit message simply say "Bumping version number"? I imagine everyone has, but there's really no good reason for it.
+
+While most build tools encourage (or force) you to hardcode your version number into the build script, Git illustrates the power of basing the version on your VCS tags, with the `git describe` command, which reflects the amount of change since the previous tag (e.g. `0.1.0-22-g26f678e`).
+
+This plugin leverages Git tags as the baseline your version is computed from.
+
+### What's in a version number?
+
+While this plugin provides more general support, it has the most support for [Semantic Versioning](http://semver.org/). SemVer provides a specific meaning to the difference between two version numbers, helping a consumer understand what scope of impact they should expect when upgrading.
+
+A semantic version consists of `<normal>[-<pre release>][+<build metadata>]` (e.g. 1.2.3-rc.2+abcde1234). The **normal** component consists of `<major>.<minor>.<patch>`.
+
+### How do I use the opinion plugin?
+
+After applying the plugin as noted at the top of this doc, your project will be ready to infer semantic versions based on the *nearest* tag and the `release.scope` and/or `release.stage` properties you can pass into your build.
+
+Versions will fall into one of the following stages:
+
+* **final** (e.g. 1.0.0)
+* **rc** (e.g. 1.1.0-rc.1)
+* **milestone** (e.g. 1.2.0-milestone.2)
+* **dev** (e.g. 1.3.0-dev.5+ae2dfa2 or 1.3.0-dev.5.uncommitted+ae2dfa2 or 1.3.0-milestone.1.dev.5+ae2dfa2)
+
+Additionally, if you provide no input (via the `release.*` properties) and have not made any changes since the last tagged version, that version will be reused.
+
+As an example this walks you through a series of Gradle executions 
+
+Repo State                             | Latest Version Tag | Gradle Command | Inferred Version
+3 commits and some uncommitted changes | None               | gradlew test   | 0.0.1-dev.3+ae2dfa2
+Ready to release a milestone           | None               | gradlew release -Prelease.scope=minor -Prelease.stage=milestone | 0.1.0-milestone.1
+
+
+
+### Old stuff
+
 This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [SemVer Support](SemVer Support). Additional pre-built strategies are available in [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/opinion/Strategies.html) ([source](https://github.com/ajoberstar/gradle-git/blob/master/src/main/groovy/org/ajoberstar/gradle/git/release/opinion/Strategies.groovy)).
 
 The opinion plugin focuses on providing a [Semantic Version](http://semver.org) based on the current state of your repository and a couple properties (`release.scope` and `release.stage`).
 
-A semantic version consists of `<normal>[-<pre release>][+<build metadata>]`. The **normal** component consists of `<major>.<minor>.<patch>`.
+
 
 If neither `release.scope` nor `release.stage` is specified and the current `HEAD` in Git is tagged as a version, that version will be used.
 
