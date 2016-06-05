@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Release Notes](https://github.com/ajoberstar/gradle-git/releases)
 - [Grgit Usage](Grgit Usage)
-- [Github Pages Plugin](org.ajoberstar.github-pages)
-- [Release Plugins](Release Plugins 1.x)
+- [Github Pages Plugin](Github Pages Plugin)
+- [Release Plugins](Release Plugins)
   - [SemVer Support](SemVer Support)
