@@ -3,8 +3,8 @@ A set of plugins supporting interaction with Git within Gradle.
 The primary use cases are:
 
 - [General Git actions](Grgit Usage). The plugin JAR depends on, and makes available, [grgit](https://github.com/ajoberstar/grgit) which provides a Groovy API for interacting with Git repositories.
-- [Publishing to a Github Pages website](org.ajoberstar.github-pages). The `org.ajoberstar.github-pages` plugin adds support for publishing files to the `gh-pages` branch of a Git repository.
-- [Managing your release process](Release Plugins 1.x):
+- [Publishing to a Github Pages website](Github Pages Plugin). The `org.ajoberstar.github-pages` plugin adds support for publishing files to the `gh-pages` branch of a Git repository.
+- [Managing your release process](Release Plugins):
   - `org.ajoberstar.release-base` provides a general structure for generating a project version from the state of your project and/or the Git repository it resides in.
   - `org.ajoberstar.release-opinion` adds an opinionated set of defaults on top of the base plugin that comply with [Semantic Versioning](http://semver.org).
 
