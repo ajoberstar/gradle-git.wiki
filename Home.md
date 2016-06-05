@@ -10,7 +10,7 @@ The primary use cases are:
 
 ## Depending on Gradle-Git
 
-### Classic Plugin Dependency:
+### Classic Plugin Dependency
 
 ```groovy
 buildscript {
