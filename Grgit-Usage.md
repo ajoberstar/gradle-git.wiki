@@ -1,18 +1,31 @@
-For freeform access to a Git repository, you only need the dependency on
-`gradle-git`, no additional plugins need to be applied. Import the `grgit`
-package and start using a repository.
+For typical use cases of interacting with a Git repo, you should apply the `org.ajoberstar.grgit` plugin. This plugin makes a `grgit` property available to all projects (so you should only apply it once). It will be configured to search for a repo starting from the `rootDir` of the build's root project, using Git's normal rules for looking up the directory structure.
+
+**Plugins Block Dependency**
 
 ```groovy
-import org.ajoberstar.grgit.*
+plugins {
+  id 'org.ajoberstar.grgit' version '<version>'
+}
+```
 
-ext.repo = Grgit.open(project.file('.'))
+**Classic Dependency**
 
-version = "1.0.0-${repo.head().abbreviatedId}"
+```groovy
+apply plugin: 'org.ajoberstar.grgit'
+```
 
-task tagRelease << {
-  repo.tag.add {
-    name = version
-    message = "Release of ${version}"
+Once you have the plugin applied, you can create your own tasks or otherwise interact with the Git repo, as needed.
+
+```groovy
+version = "1.0.0-${grgit.head().abbreviatedId}"
+
+task tagRelease {
+  description = 'Tags the current head with the project's version.'
+  doLast {
+    grgit.tag.add {
+      name = version
+      message = "Release of ${version}"
+    }
   }
 }
 ```
