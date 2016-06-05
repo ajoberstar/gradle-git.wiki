@@ -1,4 +1,4 @@
-For typical use cases of interacting with a Git repo, you should apply the `org.ajoberstar.grgit` plugin. This plugin makes a `grgit` property available to all projects (so you should only apply it once). It will be configured to search for a repo starting from the `rootDir` of the build's root project, using Git's normal rules for looking up the directory structure.
+For typical use cases of interacting with a Git repo, you should apply the `org.ajoberstar.grgit` plugin. This plugin makes a `grgit` property available to all projects (so you should only apply it once). It will be configured to search for a repo as if you had a console open to the `rootDir` of the build's root project, and we're using the Git CLI.
 
 **Plugins Block Dependency**
 
