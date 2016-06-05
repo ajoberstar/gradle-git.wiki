@@ -10,7 +10,7 @@ The primary use cases are:
 
 ## Depending on Gradle-Git
 
-### "Classic" Plugin Dependency:
+### Classic Plugin Dependency:
 
 ```groovy
 buildscript {
@@ -24,7 +24,9 @@ buildscript {
 }
 ```
 
-### Plugin Portal Dependency (Gradle 2.1 or later):
+### Plugin Block Dependency
+
+**NOTE:** Requires Gradle 2.1 or later.
 
 Pick and choose based on the plugins you want to use.
 
