@@ -84,11 +84,24 @@ Additionally, if you provide no input (via the `release.*` properties) and have 
 
 As an example this walks you through a series of Gradle executions 
 
-Repo State                             | Latest Version Tag | Gradle Command | Inferred Version
-3 commits and some uncommitted changes | None               | gradlew test   | 0.0.1-dev.3+ae2dfa2
-Ready to release a milestone           | None               | gradlew release -Prelease.scope=minor -Prelease.stage=milestone | 0.1.0-milestone.1
-
-
+| Repo State                             | Latest Version Tag | Gradle Command (w/ `gradle` or `gradlew` in front)      | Inferred Version                     |
+|----------------------------------------|--------------------|---------------------------------------------------------|--------------------------------------|
+| 3 commits and some uncommitted changes | None               | test                                                    | 0.0.1-dev.3.uncommitted+ae2dfa2      |
+| Ready to release a milestone           | None               | release -Prelease.scope=minor -Prelease.stage=milestone | 0.1.0-milestone.1                    |
+| More commits, no uncommitted           | 0.1.0-milestone.1  | test                                                    | 0.1.0-milestone.1.dev.2+5612df0      |
+| A couple more commits, want to publish | 0.1.0-milestone.1  | release -Prelease.stage=dev                             | 0.1.0-milestone.1.dev.4+029b57e      |
+| Ready for another milestone            | 0.1.0-milestone.1  | release -Prelease.stage=milestone                       | 0.1.0-milestone.2                    |
+| Rebuilding on another machine          | 0.1.0-milestone.2  | build                                                   | 0.1.0-milestone.2                    |
+| ready for an rc                        | 0.1.0-milestone.2  | release -Prelease.stage=rc                              | 0.1.0-rc.1                           |
+| some uncommitted changes for a fix     | 0.1.0-rc.1         | build                                                   | 0.1.0-rc.1.dev.0.uncommitted+9686285 |
+| commit the fix and another rc          | 0.1.0-rc.1         | release -Prelease.stage=rc                              | 0.1.0-rc.2                           |
+| ready for final release                | 0.1.0-rc.2         | release -Prelease.stage=final                           | 0.1.0                                |
+| making a bug fix                       | 0.1.0              | release -Prelease.stage=rc                              | 0.1.1-rc.1                           |
+| fix is ready for final                 | 0.1.1-rc.1         | release -Prelease.scope=patch -Prelease.stage=final     | 0.1.1                                |
+| more commits, with major changes       | 0.1.1              | release -Prelease.scope=major -Prelease.stage=milestone | 1.0.0-milestone.1                    |
+| final of this                          | 1.0.0-milestone.1  | release -Prelease.stage=final                           | 1.0.0                                |
+| rc of minor change                     | 1.0.0              | release -Prelease.scope=minor -Prelease.stage=rc        | 1.1.0-rc.1                           |
+| that minor was actually breaking       | 1.1.0-rc.1         | release -Prelease.scope=major -Prelease.stage=rc        | 2.0.0-rc.1                           |
 
 ### Old stuff
 
