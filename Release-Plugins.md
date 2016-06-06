@@ -73,10 +73,12 @@ After applying the plugin as noted at the top of this doc, your project will be 
 
 Versions will fall into one of the following stages:
 
-* **final** (e.g. 1.0.0)
-* **rc** (e.g. 1.1.0-rc.1)
-* **milestone** (e.g. 1.2.0-milestone.2)
-* **dev** (e.g. 1.3.0-dev.5+ae2dfa2 or 1.3.0-dev.5.uncommitted+ae2dfa2 or 1.3.0-milestone.1.dev.5+ae2dfa2)
+| Name      | Creates Tag | Requires Clean Repo | Example |
+|-----------|-------------|---------------------|---------|
+| final     | yes         | yes                 | 1.0.0 |
+| rc        | yes         | yes                 | 1.1.0-rc.1 |
+| milestone | yes         | yes                 | 1.2.0-milestone.2 |
+| dev       | no          | no                  | 1.3.0-dev.5+ae2dfa2 or 1.3.0-dev.5.uncommitted+ae2dfa2 or 1.3.0-milestone.1.dev.5+ae2dfa2 |
 
 Additionally, if you provide no input (via the `release.*` properties) and have not made any changes since the last tagged version, that version will be reused.
 
