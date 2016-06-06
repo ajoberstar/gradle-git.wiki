@@ -82,6 +82,8 @@ Versions will fall into one of the following stages:
 
 Additionally, if you provide no input (via the `release.*` properties) and have not made any changes since the last tagged version, that version will be reused.
 
+#### Example Usage
+
 As an example this walks you through a series of Gradle executions. A few things of note:
 
 * You don't need to use the `release` task to get version inference.
