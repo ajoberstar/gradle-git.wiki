@@ -82,7 +82,11 @@ Versions will fall into one of the following stages:
 
 Additionally, if you provide no input (via the `release.*` properties) and have not made any changes since the last tagged version, that version will be reused.
 
-As an example this walks you through a series of Gradle executions 
+As an example this walks you through a series of Gradle executions. A few things of note:
+
+* You don't need to use the `release` task to get version inference.
+* Without a scope input, it will detect it from the difference from the last final release and the last tagged one (e.g. a milestone of a minor version will default you to minor). If nothing detected, it will default to patch.
+* Without a stage input, it will default to dev (assuming you've made changes since the last tagged version).
 
 | Repo State                             | Latest Version Tag | Gradle Command (w/ `gradle` or `gradlew` in front)      | Inferred Version                     |
 |----------------------------------------|--------------------|---------------------------------------------------------|--------------------------------------|
