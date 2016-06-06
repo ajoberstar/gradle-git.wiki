@@ -111,59 +111,30 @@ As an example this walks you through a series of Gradle executions. A few things
 
 ### Configuration
 
-...
-
-### Old stuff
-
-This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [SemVer Support](SemVer Support). Additional pre-built strategies are available in [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/opinion/Strategies.html) ([source](https://github.com/ajoberstar/gradle-git/blob/master/src/main/groovy/org/ajoberstar/gradle/git/release/opinion/Strategies.groovy)).
-
-The opinion plugin focuses on providing a [Semantic Version](http://semver.org) based on the current state of your repository and a couple properties (`release.scope` and `release.stage`).
-
-
-
-If neither `release.scope` nor `release.stage` is specified and the current `HEAD` in Git is tagged as a version, that version will be used.
-
-Otherwise, the normal component of the version is determined by using one of the following:
-
-1. If `release.scope` is specified, use it to increment the corresponding part of the normal version. Values must be one of `major`, `minor`, or `patch`.
-1. If the "nearest" tag in the Git history is a pre-release version, use the normal piece. (e.g. for `2.1.0-rc.1`, use `2.1.0`)
-1. Otherwise, act as if `release.scope` is set to `patch`.
-
-The remainder of the version is determined by:
-
-1. If `release.stage` is `final`, use only the normal component of the version. (e.g. `2.1.0`)
-1. If `release.stage` is `rc` or `milestone`, use that value and an incremented count in the pre-release component. (e.g. `2.1.0-rc.3`)
-1. If `release.stage` is `dev` or not set, use `dev`, the count of commits since the last tagged version, and, if relevant, an indication that the repository has uncommitted changes in the pre-release component. Additionally, the abbreviated commit hash is used as the build metadata component. (e.g. `2.1.0-dev.6+abc123` or `2.1.0-dev.6.uncommitted+abc123`)
-
-## Configuration
-
-For full details, see the API doc for the [extension](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/base/ReleasePluginExtension.html).
+If you don't want to use the opinionated config, you can apply `org.ajoberstar.release-base` instead and configure it using the extension.
 
 ```groovy
-import org.ajoberstar.grgit.Grgit
-import org.ajoberstar.gradle.git.release.opinion.Strategies
-
 release {
-  // need to specify the repository to interact with
+  // if you don't apply org.ajoberstar.grgit, you need to specify the repository to interact with
   grgit = Grgit.open(project.file('.'))
 
   /*
    * Base plugin adds no strategies.
    * Opinion plugin adds:
    *   RebuildVersionStrategy.INSTANCE
-   *   Strategies.DEVELOPMENT (default)
+   *   Strategies.DEVELOPMENT
    *   Strategies.PRE_RELEASE
    *   Strategies.FINAL
    */
 
+  // add your own choices from some pre-configured samples
+  versionStrategy RebuildVersionStrategy.INSTANCE
+  versionStrategy Strategies.SNAPSHOT
+  versionStrategy Strategies.PRE_RELEASE_ALPHA_BETA
+  versionStrategy Strategies.FINAL
+  
   // add your own custom strategy
   versionStrategy(new CustomVersionStrategy())
-  
-  // add an opinionated sample
-  versionStrategy Strategies.FINAL
-
-  // set the default, can be one already added or something else
-  defaultVersionStrategy = Strategies.SNAPSHOT
 
   // the approach to creating tags can also be modified
   tagStrategy {
@@ -172,6 +143,8 @@ release {
   }
 }
 ```
+
+Additional pre-built strategies are available in [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/opinion/Strategies.html) ([source](https://github.com/ajoberstar/gradle-git/blob/master/src/main/groovy/org/ajoberstar/gradle/git/release/opinion/Strategies.groovy)).
 
 ## Other Options
 
