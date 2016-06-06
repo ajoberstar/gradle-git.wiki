@@ -107,6 +107,10 @@ As an example this walks you through a series of Gradle executions. A few things
 | rc of minor change                     | 1.0.0              | release -Prelease.scope=minor -Prelease.stage=rc        | 1.1.0-rc.1                           |
 | that minor was actually breaking       | 1.1.0-rc.1         | release -Prelease.scope=major -Prelease.stage=rc        | 2.0.0-rc.1                           |
 
+### Configuration
+
+...
+
 ### Old stuff
 
 This section focuses on the strategies used by the opinion plugin. For a more general explanation, see [SemVer Support](SemVer Support). Additional pre-built strategies are available in [Strategies](http://ajoberstar.org/gradle-git/docs/groovydoc/index.html?org/ajoberstar/gradle/git/release/opinion/Strategies.html) ([source](https://github.com/ajoberstar/gradle-git/blob/master/src/main/groovy/org/ajoberstar/gradle/git/release/opinion/Strategies.groovy)).
