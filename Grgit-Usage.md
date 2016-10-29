@@ -20,7 +20,7 @@ Once you have the plugin applied, you can create your own tasks or otherwise int
 version = "1.0.0-${grgit.head().abbreviatedId}"
 
 task tagRelease {
-  description = 'Tags the current head with the project's version.'
+  description = "Tags the current head with the project's version."
   doLast {
     grgit.tag.add {
       name = version
