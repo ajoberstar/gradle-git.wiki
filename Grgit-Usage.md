@@ -28,6 +28,13 @@ task tagRelease {
     }
   }
 }
+
+task pushToOrigin {
+  description = 'Pushes current branch\'s committed changes to origin repo.'
+  doLast {
+    grgit.push()
+  }
+}
 ```
 
 For details on the available methods/properties see the API docs of
