@@ -116,7 +116,7 @@ If you don't want to use the opinionated config, you can apply `org.ajoberstar.r
 ```groovy
 release {
   // if you don't apply org.ajoberstar.grgit, you need to specify the repository to interact with
-  grgit = Grgit.open(project.file('.'))
+  grgit = Grgit.open(currentDir: project.file('.'))
 
   /*
    * Base plugin adds no strategies.
